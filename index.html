@@ -65,7 +65,8 @@ nav a.l:hover,nav a.l:focus-visible{border-color:var(--copper)}
 .hang{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,2vw,26px);width:max-content;min-width:100%;padding:0 max(5vw,16px)}
 .wire{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tagcard{--tilt:0deg;--amp:1deg;--dur:5s;--delay:0s;--px:50%;flex:0 0 auto;width:clamp(150px,15vw,200px);background:#f7efe6;padding:10px 10px 12px;border-radius:3px;box-shadow:5px 16px 22px -10px rgba(0,0,0,.6),inset 0 1px 0 #fff;transform:rotate(var(--tilt));transform-origin:var(--px) -4px;animation:breeze var(--dur) ease-in-out var(--delay) infinite alternate;position:relative;z-index:1;color:#4a2a1c;text-decoration:none}
-.tagcard img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
+.tagcard{will-change:transform,rotate;backface-visibility:hidden}
+.tagcard img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px;transform:translateZ(0);backface-visibility:hidden;outline:1px solid transparent}
 .tagcard span{display:block;font:400 clamp(19px,1.7vw,22px)/1.1 "Pinyon Script",cursive;text-align:center;margin-top:8px;white-space:nowrap}
 .peg{position:absolute;top:-14px;left:var(--px);width:18px;height:24px;margin-left:-9px;z-index:2;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.38))}
 .peg::before{content:"";position:absolute;left:4px;right:4px;top:0;height:11px;border:1.6px solid #d9a571;border-bottom:0;border-radius:7px 7px 0 0}
