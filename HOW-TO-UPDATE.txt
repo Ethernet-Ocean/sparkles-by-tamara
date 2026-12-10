@@ -1,50 +1,69 @@
 SPARKLES BY TAMARA - YOUR WEBSITE GUIDE
 =======================================
 
-What's in this folder
+Your site is already live here, and you can share it right away:
+  https://ethernet-ocean.github.io/sparkles-by-tamara/
+
+This guide shows how to put it on your own free account so you can make
+changes yourself, whenever you're ready.
+
+
+WHAT'S IN THIS FOLDER
 ---------------------
-  index.html   The whole website (all the words and the list of pieces)
-  img          A folder with all the jewelry photos
+  index.html          The whole website (all the words and the list of pieces)
+  img                 A folder with all the jewelry photos
+  STYLE-GUIDE.pdf     Your brand colors, fonts and photo tips
+  STYLE-GUIDE.html    The same style guide, to open in a web browser
   HOW-TO-UPDATE.txt   This guide
 
 Tip: Before changing anything, make a copy of the whole folder as a backup.
 If something goes wrong, you can always start again from the copy.
 
 
-PART 1 - PUT YOUR SITE ONLINE (one time, about 10 minutes)
-----------------------------------------------------------
-Your site is hosted free on Netlify. You create the account yourself, so
-the site belongs to you and only you have the password.
+PART 1 - PUT THE SITE ON YOUR OWN ACCOUNT (one time, about 10 minutes)
+----------------------------------------------------------------------
+Netlify hosts websites for free. You create the account yourself, so the
+site belongs to you and only you have the password.
 
-1. Unzip the folder you were emailed (right-click > Extract All on Windows,
-   or double-click on a Mac). You should see index.html and the img folder.
-2. Go to https://app.netlify.com/signup and sign up with your Gmail
-   ("Sign up with Email" or "Continue with Google"). The free plan is all
-   you need.
+1. Unzip the folder you were emailed (Windows: right-click > Extract All.
+   Mac: double-click it). You should see index.html and the img folder.
+2. Go to https://app.netlify.com/signup and sign up with your email address.
+   The free plan is all you need.
 3. Once you're logged in, go to https://app.netlify.com/drop
 4. Drag the whole SparklesByTamara folder onto that page and drop it.
    After a few seconds Netlify gives you a live web address, something like
    https://random-name-123.netlify.app
 5. Give it a nicer name: open your site in Netlify, go to
-   Site configuration > Change site name, and type something like
+   Site configuration, and choose Change site name. Type something like
    sparklesbytamara. Your address becomes
    https://sparklesbytamara.netlify.app (if that name is free).
 
-That's it. Share that address anywhere: Instagram bio, business cards,
+That's it. Share that address anywhere: your Instagram bio, business cards,
 texts to customers.
+
+Optional: the preview picture that shows when the link is texted or posted
+is set near the top of index.html. Search for  ethernet-ocean.github.io/sparkles-by-tamara
+and replace it (3 places) with your new Netlify address, then publish again
+(Part 5).
 
 
 PART 2 - SEE YOUR CHANGES BEFORE THEY GO LIVE
 ---------------------------------------------
 Double-click index.html. It opens in your web browser, straight from your
 computer. Nobody else can see this copy. After every change, save the file
-and refresh the browser (F5, or Cmd+R on a Mac) to check it.
+and refresh the browser (F5 on Windows, Cmd+R on a Mac) to check it.
 
 
 PART 3 - CHANGE THE WORDS
 -------------------------
-1. Right-click index.html > Open with > Notepad (Windows) or TextEdit (Mac).
-   On a Mac, in TextEdit go to Format > Make Plain Text if asked.
+1. Open index.html as text:
+   - Windows: right-click index.html > Open with > Notepad.
+   - Mac: open TextEdit, go to TextEdit > Settings (or Preferences) >
+     Open and Save, and tick "Display HTML files as HTML code instead of
+     formatted text". You only do this once. Then right-click index.html >
+     Open With > TextEdit.
+     (Without that setting, TextEdit shows the page instead of the text,
+     and saving it can damage the site.)
 2. Press Ctrl+F (Cmd+F on a Mac) and search for a few words you want to
    change, for example "Over the years".
 3. Change only the words between the tags. Leave anything inside < > alone.
@@ -56,12 +75,16 @@ PART 3 - CHANGE THE WORDS
 
 PART 4 - ADD A NEW PIECE TO THE GALLERY
 ---------------------------------------
-1. Take a photo and make it smaller if you can (about 1000 pixels wide is
-   perfect; phone "medium" size is fine).
-2. Rename it like the others: img_ then a short name, ending in .jpg
+1. Take a photo. Portrait (tall) photos look best. If you can, make it
+   smaller, about 1000 to 1600 pixels on the long side.
+   iPhone tip: if the photo is a .HEIC file, save or export it as JPG first
+   (on iPhone: Settings > Camera > Formats > Most Compatible makes new
+   photos JPG automatically).
+2. Rename it like the others: img_ then a short name in lowercase with no
+   spaces, ending in .jpg
    Example:  img_snowflake.jpg
 3. Put it in the img folder.
-4. Open index.html in Notepad/TextEdit and search for:  const P=[
+4. Open index.html as text (see Part 3) and search for:  const P=[
    You'll see one line per piece, like this:
      ["3868","e","Monstera leaf earrings","Carved wood with amber stones"],
 5. Copy any line, paste it right below, and change it:
@@ -73,7 +96,7 @@ PART 4 - ADD A NEW PIECE TO THE GALLERY
    Keep the quotes, the commas and the [ ] exactly as in the other lines.
 6. Save and refresh. The new piece appears in the gallery and the filter
    counts update by themselves. Pieces show in the order of the list, so put
-   favourites near the top.
+   favorites near the top.
 
 To REMOVE a piece: delete its whole line. To REORDER: move lines up or down.
 
@@ -85,10 +108,10 @@ and change the photo names in that list.
 PART 5 - PUBLISH YOUR CHANGES
 -----------------------------
 1. Log in at https://app.netlify.com and click your site.
-2. Click the "Deploys" tab.
+2. Click "Deploys".
 3. Drag your whole updated folder onto the box that says to drag and drop
    your site folder. In a few seconds the live site is updated.
-   (Netlify keeps your earlier versions, so you can roll back if needed.)
+   (Netlify keeps your earlier versions, so you can go back if needed.)
 
 
 IF SOMETHING LOOKS BROKEN
@@ -96,5 +119,5 @@ IF SOMETHING LOOKS BROKEN
 - Most often it's a missing quote, comma or bracket in a line you edited in
   the list of pieces. Compare it carefully with the line above it.
 - A photo not showing? Check the file name matches exactly, including
-  lowercase letters and .jpg (not .jpeg or .JPG).
+  lowercase letters and .jpg (not .jpeg, .JPG or .HEIC).
 - Still stuck? Copy your backup folder back and try again, or just ask.
