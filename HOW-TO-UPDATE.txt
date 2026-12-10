@@ -102,7 +102,10 @@ To REMOVE a piece: delete its whole line. To REORDER: move lines up or down.
 
 To change which pieces hang on the copper wire at the top, search for
   const feat=[
-and change the photo names in that list.
+Each piece there looks like  ["3868","Monstera leaf"]
+  - 1st part: the photo name (without img_ and .jpg)
+  - 2nd part: the short name written on its hang tag (keep it to 2 words)
+Change, add or remove pieces the same way as in Part 4.
 
 
 PART 5 - PUBLISH YOUR CHANGES

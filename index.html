@@ -65,8 +65,10 @@ nav a.l:hover,nav a.l:focus-visible{border-color:var(--copper)}
 .tagcard{flex:0 0 auto;width:clamp(150px,15vw,200px);background:#f7efe6;padding:10px 10px 12px;border-radius:4px;box-shadow:0 14px 22px -10px rgba(0,0,0,.55);transform-origin:50% 0;animation:sway 6s ease-in-out infinite;position:relative;color:#4a2a1c;text-decoration:none}
 .tagcard::before{content:"";position:absolute;top:-10px;left:50%;width:16px;height:22px;margin-left:-8px;border-radius:3px;background:linear-gradient(90deg,#9c5a2c,#e0a271,#9c5a2c)}
 .tagcard img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
-.tagcard span{display:block;font:400 22px/1.1 "Pinyon Script",cursive;text-align:center;margin-top:8px}
-.tagcard:nth-child(even){margin-top:34px;animation-delay:-2s}
+.tagcard span{display:block;font:400 clamp(19px,1.7vw,22px)/1.1 "Pinyon Script",cursive;text-align:center;margin-top:8px;white-space:nowrap}
+.tagcard:nth-child(even){margin-top:34px;animation-delay:-2s;transform-origin:50% -34px}
+.tagcard:nth-child(even)::before{top:-44px}
+.tagcard:nth-child(even)::after{content:"";position:absolute;top:-24px;left:50%;width:2px;height:24px;margin-left:-1px;background:linear-gradient(90deg,#9c5a2c,#e0a271)}
 .tagcard:nth-child(3n){animation-delay:-4s}
 @keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 @media (prefers-reduced-motion:reduce){.tagcard{animation:none}html{scroll-behavior:auto}}
@@ -308,8 +310,8 @@ const P=[
 const T={all:"All",e:"Earrings",n:"Necklaces",r:"Rings and cuffs"};
 const src=id=>"img/img_"+id+".jpg";
 const $=id=>document.getElementById(id);
-const feat=["3868","4302","8252","6732","4303","3871","8117"];
-$("hang").innerHTML=feat.map(id=>{const p=P.find(x=>x[0]===id);return `<a class="tagcard" href="#collection" data-id="${id}"><img src="${src(id)}" alt="${p[2]}"><span>Sparkles</span></a>`}).join("");
+const feat=[["3868","Monstera leaf"],["4302","Turquoise"],["8252","Lilac blossom"],["6732","Copper spiral"],["4303","Pearl & shell"],["3871","Wood blossom"],["8255","Crystal hearts"]];
+$("hang").innerHTML=feat.map(([id,tag])=>{const p=P.find(x=>x[0]===id);return `<a class="tagcard" href="#collection" data-id="${id}"><img src="${src(id)}" alt="${p[2]}"><span>${tag}</span></a>`}).join("");
 let cur="all",list=P,idx=0;
 const drawChips=()=>{$("chips").innerHTML=Object.keys(T).map(k=>{const n=k==="all"?P.length:P.filter(p=>p[1]===k).length;return `<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${T[k]}<b>${n}</b></button>`}).join("")};
 const drawGrid=()=>{list=cur==="all"?P:P.filter(p=>p[1]===cur);$("grid").innerHTML=list.map((p,i)=>`<button class="tile" data-i="${i}" aria-label="${p[2]}, view larger"><figure><div class="ph"><img src="${src(p[0])}" alt="${p[2]}: ${p[3]}" loading="lazy"></div><figcaption>${p[2]}<small>${p[3]}</small></figcaption></figure></button>`).join("")};
