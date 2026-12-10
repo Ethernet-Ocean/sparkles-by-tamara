@@ -1,4 +1,4 @@
-SPARKLES BY TAMARA - YOUR WEBSITE GUIDE
+SPARKLES BY TAMARA: YOUR WEBSITE GUIDE
 =======================================
 
 Your site is already live here, and you can share it right away:
@@ -20,7 +20,7 @@ Tip: Before changing anything, make a copy of the whole folder as a backup.
 If something goes wrong, you can always start again from the copy.
 
 
-PART 1 - PUT THE SITE ON YOUR OWN ACCOUNT (one time, about 10 minutes)
+PART 1: PUT THE SITE ON YOUR OWN ACCOUNT (one time, about 10 minutes)
 ----------------------------------------------------------------------
 Netlify hosts websites for free. You create the account yourself, so the
 site belongs to you and only you have the password.
@@ -47,14 +47,14 @@ and replace it (3 places) with your new Netlify address, then publish again
 (Part 5).
 
 
-PART 2 - SEE YOUR CHANGES BEFORE THEY GO LIVE
+PART 2: SEE YOUR CHANGES BEFORE THEY GO LIVE
 ---------------------------------------------
 Double-click index.html. It opens in your web browser, straight from your
 computer. Nobody else can see this copy. After every change, save the file
 and refresh the browser (F5 on Windows, Cmd+R on a Mac) to check it.
 
 
-PART 3 - CHANGE THE WORDS
+PART 3: CHANGE THE WORDS
 -------------------------
 1. Open index.html as text:
    - Windows: right-click index.html > Open with > Notepad.
@@ -73,7 +73,7 @@ PART 3 - CHANGE THE WORDS
 4. Save, then refresh your browser to check.
 
 
-PART 4 - ADD A NEW PIECE TO THE GALLERY
+PART 4: ADD A NEW PIECE TO THE GALLERY
 ---------------------------------------
 1. Take a photo. Portrait (tall) photos look best. If you can, make it
    smaller, about 1000 to 1600 pixels on the long side.
@@ -108,7 +108,7 @@ Each piece there looks like  ["3868","Monstera leaf"]
 Change, add or remove pieces the same way as in Part 4.
 
 
-PART 5 - PUBLISH YOUR CHANGES
+PART 5: PUBLISH YOUR CHANGES
 -----------------------------
 1. Log in at https://app.netlify.com and click your site.
 2. Click "Deploys".
