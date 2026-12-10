@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkles by Tamara</title>
+<meta name="claude:search" content="A website for Sparkles by Tamara, a handmade jewelry brand. Visitors browse a filterable gallery of earrings, necklaces, rings and bracelets, open any piece larger, read the maker's story, and email her about a custom piece. Deep velvet red and copper, with pieces hanging from a copper wire like a market display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a maker's shop window, warm and unhurried
+   IDEA her market booth: earring cards clipped to a copper wire over red velvet
+   PICTURE real pieces hanging from a copper line across the top band, swaying slightly
+   COLOUR velvet red ground, linen and white panels, copper accent, deep wood ink
+   TYPE Pinyon Script for the name (like her hang-tag logo) + Jost
+   LAYOUT name and tagline across the top, wire of pieces full width beneath; phone: name, wire scrolls sideways */
+:root{color-scheme:light dark;
+--velvet:#7a0f22;--velvet2:#5c0a19;--copper:#d08a52;--copper2:#b56a35;
+--bg:light-dark(#ffffff,#170d10);--linen:light-dark(#f1ebe3,#22161a);--ink:light-dark(#2b1a16,#f3e9e2);--soft:light-dark(#6d5a53,#bfaea6);--line:light-dark(#e2d7cc,#3a2a2e);--card:light-dark(#fff,#20141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:500 clamp(32px,4.4vw,46px)/1.08 Jost,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font:600 20px/1.25 Jost,sans-serif;margin:0 0 6px}
+p{margin:0 0 1em}
+.lede{font-size:19px;color:var(--soft);max-width:62ch}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--velvet2);color:#fbeee4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+nav .mark{font:34px/1 "Pinyon Script",cursive;text-decoration:none;margin-right:auto;color:#fff}
+nav a.l{text-decoration:none;font-size:15px;font-weight:500;padding:10px 2px;border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l:focus-visible{border-color:var(--copper)}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#93162d 0%,var(--velvet) 45%,var(--velvet2) 100%);color:#fbeee4;padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font:400 clamp(64px,10vw,132px)/.95 "Pinyon Script",cursive;margin:0;color:#fff;letter-spacing:0}
+.hero .tag{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:0 0 18px;color:#f6dccb}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Jost,sans-serif;text-decoration:none;border:2px solid var(--copper);background:var(--copper);color:#2b1209;cursor:pointer}
+.btn.ghost{background:transparent;color:#fbeee4}
+.btn:hover{background:#e3a06a;border-color:#e3a06a}.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible,.lb button:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.line{position:relative;margin-top:clamp(28px,4vw,48px);overflow-x:auto;scrollbar-width:none;padding-bottom:clamp(32px,4vw,56px)}
+.line::-webkit-scrollbar{display:none}
+.hang{position:relative;display:flex;gap:clamp(14px,2vw,26px);width:max-content;margin:0 auto;padding:6px 12px 0}
+.line{background:linear-gradient(#f0b27e,var(--copper2)) 0 14px/100% 3px no-repeat local}
+.tagcard{flex:0 0 auto;width:clamp(150px,15vw,200px);background:#f7efe6;padding:10px 10px 12px;border-radius:4px;box-shadow:0 14px 22px -10px rgba(0,0,0,.55);transform-origin:50% 0;animation:sway 6s ease-in-out infinite;position:relative;color:#4a2a1c;text-decoration:none}
+.tagcard::before{content:"";position:absolute;top:-10px;left:50%;width:16px;height:22px;margin-left:-8px;border-radius:3px;background:linear-gradient(90deg,#9c5a2c,#e0a271,#9c5a2c)}
+.tagcard img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
+.tagcard span{display:block;font:400 22px/1.1 "Pinyon Script",cursive;text-align:center;margin-top:8px}
+.tagcard:nth-child(even){margin-top:34px;animation-delay:-2s}
+.tagcard:nth-child(3n){animation-delay:-4s}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.tagcard{animation:none}html{scroll-behavior:auto}}
+/* gallery */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}
+.chip b{font-weight:500;color:var(--soft);margin-left:6px}
+.chip[aria-pressed=true]{background:var(--velvet);border-color:var(--velvet);color:#fff}.chip[aria-pressed=true] b{color:#f3c9b0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px}
+.tile{all:unset;cursor:pointer;display:block;border-radius:6px}
+.tile figure{margin:0}
+.tile .ph{aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:var(--linen)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile figcaption{padding:9px 2px 0;font-size:15px;line-height:1.35}
+.tile small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+/* story */
+.story{background:var(--linen)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pin{position:sticky;top:90px}
+.pin img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.pin img+img{margin-top:16px;aspect-ratio:16/10}
+.story p{max-width:64ch}
+.story p.first::first-letter{font:400 84px/.8 "Pinyon Script",cursive;float:left;margin:10px 10px 0 0;color:var(--velvet)}
+:root:not([data-theme=light]) .story p.first::first-letter{color:light-dark(var(--velvet),var(--copper))}
+.sig{font:400 44px/1 "Pinyon Script",cursive;color:var(--copper2);margin-top:8px}
+/* materials */
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.mat img{aspect-ratio:1;object-fit:cover;border-radius:50%;width:100%;margin-bottom:16px;border:6px solid var(--linen)}
+.mat p{color:var(--soft);font-size:16px;margin:0}
+/* custom */
+.custom{background:var(--velvet);color:#fbeee4}
+.custom .lede{color:#f3d3bf}
+.ctop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:center}
+.steps{list-style:none;padding:0;margin:clamp(32px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{border-top:2px solid var(--copper);padding-top:14px}
+.steps .n{font:400 40px/1 "Pinyon Script",cursive;color:var(--copper)}
+.steps p{color:#f3d3bf;font-size:16px;margin:0}
+.addr{margin:14px 0 0;font-size:16px;color:#f3d3bf;overflow-wrap:anywhere}
+.addr span{color:#fff;font-weight:500;margin-left:8px}
+.market{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+/* footer */
+footer{background:var(--velvet2);color:#e9cfc0;padding:36px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px}
+footer .mark{font:40px/1 "Pinyon Script",cursive;color:#fff}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
+/* lightbox */
+.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:#fff}
+.lb::backdrop{background:rgba(26,6,10,.88)}
+.lb .in{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
+.lb img{max-height:78svh;width:auto;margin:0 auto;border-radius:6px}
+.lb button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;font:22px/1 Jost,sans-serif;cursor:pointer}
+.lb .cap{text-align:center;margin-top:12px;font-size:17px}
+.lb .cap small{display:block;color:#e7c1aa;font-size:14px}
+.lb .x{position:fixed;top:14px;right:14px}
+@media (max-width:900px){.mats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.top,.two,.ctop{grid-template-columns:minmax(0,1fr)}.pin{position:static}.pin img+img{display:none}.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){nav a.l{font-size:14px}nav{gap:2px 14px;justify-content:space-between}nav .mark{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.lb .in{grid-template-columns:minmax(0,1fr)}.lb .in>button{display:none}.mat img{border-width:4px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="mark" href="#top">Sparkles</a>
+  <a class="l" href="#collection">Collection</a>
+  <a class="l" href="#story">Our story</a>
+  <a class="l" href="#materials">Materials</a>
+  <a class="l" href="#custom">Custom pieces</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap top">
+    <h1>Sparkles by Tamara</h1>
+    <div>
+      <p class="tag">Handcrafted jewelry: wearable art inspired by emotion, nature and personal energy.</p>
+      <div class="btns">
+        <a class="btn" href="#collection">See the collection</a>
+        <a class="btn ghost" href="#custom">Request a custom piece</a>
+      </div>
+    </div>
+  </div>
+  <div class="line" aria-label="Featured pieces">
+    <div class="hang" id="hang"></div>
+  </div>
+</header>
+
+<section class="band" id="collection">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>The collection</h2>
+        <p class="lede" style="margin:0">Every piece is made by hand from natural stone, wood, copper, enamel and wire. Tap a piece to see it up close.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap two">
+    <div class="pin">
+      <img src="img/img_3907.jpg" alt="Sparkles by Tamara market table with necklaces, earrings and the carved wooden sign" loading="lazy">
+      <img src="img/img_3880.jpg" alt="Wooden Sparkles by Tamara sign above carded stud earrings" loading="lazy">
+    </div>
+    <div>
+      <h2>About Sparkles by Tamara</h2>
+      <p class="first">Sparkles by Tamara was born from a lifelong passion for jewelry, creative expression, and the natural beauty found in the world around us. What began as a love for sparkly accessories—from earrings to anklets—evolved into a meaningful artistic journey rooted in emotion, grounding, and craftsmanship.</p>
+      <p>For me, jewelry design is more than creating beautiful accessories; it is a form of connection, self-expression, and balance. Inspired by nature’s textures, colors, and organic elements, each piece is thoughtfully designed to reflect both beauty and meaning. Natural stones, metals, and earthy influences come together to create jewelry that feels expressive, calming, and uniquely personal.</p>
+      <p>Over the years, Tamara refined her skills working with a variety of stones, wire techniques, and metals, developing a style that blends elegance with emotional connection. What began as handcrafted gifts for friends and loved ones soon grew through word of mouth, custom requests, and clients seeking pieces that felt intentional and authentic.</p>
+      <p>Through continued education in jewelry design, business development, and marketing, Sparkles by Tamara transformed from a personal passion into a professional brand built on creativity, integrity, and purpose. While techniques and experience have evolved over time, the heart behind each creation remains the same—designing jewelry that inspires confidence, grounding, and individuality.</p>
+      <p>Today, Sparkles by Tamara represents wearable art inspired by emotion, nature, and personal energy. Every handcrafted piece is created with the intention of helping others feel connected, empowered, and beautifully themselves.</p>
+      <div class="sig">Tamara</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="materials">
+  <div class="wrap">
+    <h2>What the pieces are made of</h2>
+    <p class="lede">Natural materials, chosen for their texture and colour, and shaped by hand.</p>
+    <div class="mats">
+      <div class="mat"><img src="img/img_3900.jpg" alt="Earrings with three stacked natural stones" loading="lazy"><h3>Natural stone</h3><p>Jasper, turquoise, pearl and other stones, each with its own colour and grain.</p></div>
+      <div class="mat"><img src="img/img_3871.jpg" alt="Carved wooden blossom earrings with pink stones" loading="lazy"><h3>Carved wood</h3><p>Leaves, blossoms and bold shapes in warm wood, often paired with a stone.</p></div>
+      <div class="mat"><img src="img/img_8252.jpg" alt="Lilac enamel flower earrings on copper" loading="lazy"><h3>Copper and enamel</h3><p>Hammered and brushed copper, and bright enamel flowers fired in colour.</p></div>
+      <div class="mat"><img src="img/img_8258.jpg" alt="Wire-wrapped stone earrings on copper chain" loading="lazy"><h3>Wire work</h3><p>Stones and crystals wrapped by hand, spirals and swirls formed in copper wire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band custom" id="custom">
+  <div class="wrap">
+    <div class="ctop">
+      <div>
+        <h2>Custom pieces</h2>
+        <p class="lede">Sparkles by Tamara grew from gifts for friends and custom requests, and that is still at its heart. Ask for a piece made for one person or one moment.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:tamarastanco3@gmail.com?subject=Custom%20piece%20request">Email Tamara</a>
+          <button class="btn ghost" type="button" id="copy">Copy email address</button>
+        </div>
+        <p class="addr">tamarastanco3@gmail.com <span id="copied" role="status"></span></p>
+      </div>
+      <img class="market" src="img/img_3896.jpg" alt="Layered necklaces with a coin pendant on a wooden display" loading="lazy">
+    </div>
+    <ol class="steps">
+        <li><div class="n">One</div><h3>Share the idea</h3><p>Who it is for, the occasion, and colours or stones that feel right.</p></li>
+        <li><div class="n">Two</div><h3>Choose materials</h3><p>Stone, wood, copper, enamel or crystal, in earrings, a necklace, a ring or a cuff.</p></li>
+        <li><div class="n">Three</div><h3>Made by hand</h3><p>Tamara designs and makes the piece so it feels intentional and personal.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">Sparkles by Tamara</div>
+    <div class="links">
+      <a href="#collection">Collection</a><a href="#story">Our story</a><a href="#materials">Materials</a><a href="#custom">Custom pieces</a>
+    </div>
+    <div><a href="mailto:tamarastanco3@gmail.com">tamarastanco3@gmail.com</a><br>Handcrafted jewelry · © 2026 Sparkles by Tamara</div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Piece detail">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <div class="in">
+    <button id="lbp" aria-label="Previous piece">‹</button>
+    <div><img id="lbi" alt=""><div class="cap" id="lbc"></div></div>
+    <button id="lbn" aria-label="Next piece">›</button>
+  </div>
+</dialog>
+
+<script>
+{
+const P=[
+["3868","e","Monstera leaf earrings","Carved wood with amber stones"],
+["8252","e","Lilac enamel blossoms","Enamel on copper"],
+["4302","n","Turquoise bead necklace","With a deep purple stone pendant"],
+["6732","e","Copper spiral hoops","Hammered copper wire"],
+["3871","e","Wood blossom earrings","With blush pink stones"],
+["4303","n","Pearl and shell pendant","Freshwater pearls with a round shell disc"],
+["8117","r","Copper coil ring","Hand-wound copper wire"],
+["3860","e","Silhouette earrings","Black wood with turquoise beads"],
+["8235","e","Green enamel flower","Enamel on copper"],
+["4301","n","Peach stone drop","Gold chain with a gold tassel"],
+["7686","r","Flower ring","A pressed blossom set in a ring"],
+["3869","e","Fringe earrings","Dark wood with tiger’s eye beads"],
+["8255","e","Crystal heart drops","Blue crystal hearts on silver wire"],
+["4308","n","Gold festoon necklace","Layered gold chains and wire loops"],
+["3870","e","Carved teardrop earrings","Wood with green stones"],
+["6733","r","Copper swirl cuff","Forged copper wire"],
+["8238","e","Yellow enamel petals","Enamel on copper"],
+["4314","n","Stone bead necklace","Mixed stone beads with a carved medallion"],
+["3873","e","Diamond earrings","Dark wood, turquoise chips and black beads"],
+["8243","e","Blue crystal wire wraps","Copper wire with faceted crystals"],
+["4320","n","Tiger’s eye pendant","On a fine gold chain"],
+["7570","e","Red coral drops","Red stones with silver lantern beads"],
+["3905","e","Fern leaf earrings","Wood with crystal cubes"],
+["4304","n","Seed pearl necklace","With a faceted crystal drop"],
+["8247","e","Brushed copper discs","Layered copper circles"],
+["7557","e","Copper and brass earrings","Layered metal circle and triangle"],
+["4313","n","Gold chain with stones","Scattered stones on a long gold chain"],
+["3900","e","Three-stone drops","Moonstone glass, green and amber stones"],
+["8233","e","Sky blue enamel flower","Enamel on copper"],
+["4305","n","Wire hoop pendant","Wire-wrapped ring with dark beads"],
+["7560","e","Jasper bead hoops","Copper hoops with stone beads"],
+["8239","e","Pearl wire-wrap drops","Champagne pearls wrapped in copper"],
+["4310","n","Pearl and stone long strand","Paired with a fine gold chain"],
+["7563","e","Copper silhouettes","Textured copper"],
+["3874","e","Antique chain drops","Brass chain with opal glass and amber"],
+["4317","n","Green bead necklace","Long dark chains with green stones"],
+["7559","e","Owl charm earrings","Brass and copper with owl charms"],
+["8258","e","Wire-wrapped stone shields","Copper wire over green and copper stone"],
+["4318","n","Three red beads","On a dark fine chain"],
+["7564","e","Silver chain links","Bold silver chain"],
+["3909","e","Jasper drops","Banded stones with crystal accents"],
+["4312","n","Layered pearls and stone","Two strands of pearls and stone"],
+["7565","e","Silver medallion drops","Engraved silver with lantern beads"],
+["8256","e","Red bead hoops","Copper wire with red stones"],
+["4319","n","Violet crystal necklace","Crystal stations on a gold chain"],
+["3899","e","Geometric squares","Cut-out dark wood"],
+["7569","e","Jasper trio","Three stacked stone beads"],
+["8245","e","White bead drops","Long white beads on gold chain"],
+["4316","n","Gold and blue glass","Fine gold chain with glass stations"],
+["3908","e","Heart and feather pair","Silver heart concho and black feather"],
+["7567","e","Silver lantern beads","With a black crystal"],
+["8253","e","Fine chain threaders","Gold chain with blue crystal"],
+["4309","n","Gunmetal circle necklace","Open circle and long drop"],
+["7568","e","Purple stone and silver","Stone with silver spacer beads"],
+["8257","e","Plum stone drops","Stone with silver spacer beads"],
+["3910","e","Violet crystal tassels","Crystal and gold chain"],
+["4315","n","Fine chain with red accent","A single small red bead"],
+["8120","n","Red enamel flower pendant","On a long brass chain"],
+["3896","n","Coin pendant layers","Layered chains with a coin and a stone"],
+["3865","e","Lotus studs","Engraved wood studs"]
+];
+const T={all:"All",e:"Earrings",n:"Necklaces",r:"Rings and cuffs"};
+const src=id=>"img/img_"+id+".jpg";
+const $=id=>document.getElementById(id);
+const feat=["3868","4302","8252","6732","4303","3871","8117"];
+$("hang").innerHTML=feat.map(id=>{const p=P.find(x=>x[0]===id);return `<a class="tagcard" href="#collection" data-id="${id}"><img src="${src(id)}" alt="${p[2]}"><span>Sparkles</span></a>`}).join("");
+let cur="all",list=P,idx=0;
+const drawChips=()=>{$("chips").innerHTML=Object.keys(T).map(k=>{const n=k==="all"?P.length:P.filter(p=>p[1]===k).length;return `<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${T[k]}<b>${n}</b></button>`}).join("")};
+const drawGrid=()=>{list=cur==="all"?P:P.filter(p=>p[1]===cur);$("grid").innerHTML=list.map((p,i)=>`<button class="tile" data-i="${i}" aria-label="${p[2]}, view larger"><figure><div class="ph"><img src="${src(p[0])}" alt="${p[2]}: ${p[3]}" loading="lazy"></div><figcaption>${p[2]}<small>${p[3]}</small></figcaption></figure></button>`).join("")};
+const lb=$("lb");
+const show=i=>{idx=(i+list.length)%list.length;const p=list[idx];$("lbi").src=src(p[0]);$("lbi").alt=p[2]+": "+p[3];$("lbc").innerHTML=`${p[2]}<small>${p[3]} · ${T[p[1]]}</small>`};
+const open=i=>{show(i);if(lb.showModal)lb.showModal();else lb.setAttribute("open","")};
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;drawChips();drawGrid()});
+$("grid").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)open(+t.dataset.i)});
+$("hang").addEventListener("click",e=>{const a=e.target.closest(".tagcard");if(!a)return;e.preventDefault();cur="all";drawChips();drawGrid();open(list.findIndex(p=>p[0]===a.dataset.id))});
+$("lbp").onclick=()=>show(idx-1);$("lbn").onclick=()=>show(idx+1);$("lbx").onclick=()=>lb.close();
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1)});
+let sx=0;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("tamarastanco3@gmail.com");$("copied").textContent="Copied"}catch(e){$("copied").textContent="Select the address to copy it"}setTimeout(()=>{$("copied").textContent=""},2500)});
+drawChips();drawGrid();
+}
+</script>
+</body>
+</html>

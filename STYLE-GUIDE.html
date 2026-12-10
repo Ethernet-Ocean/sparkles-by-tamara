@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkles Style Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#2b1a16;font:16px/1.6 Jost,system-ui,sans-serif}
+header{background:linear-gradient(#93162d,#5c0a19);color:#fbeee4;padding:48px max(5vw,16px) 40px}
+header h1{font:400 clamp(52px,8vw,88px)/1 "Pinyon Script",cursive;margin:0;color:#fff}
+header p{margin:10px 0 0;font-size:19px;color:#f6dccb;max-width:60ch}
+main{max-width:1000px;margin:0 auto;padding:12px max(5vw,16px) 56px}
+section{padding:32px 0;border-bottom:1px solid #e2d7cc}
+section:last-child{border:0}
+h2{font:500 30px/1.1 Jost,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+h3{font:600 17px/1.3 Jost,sans-serif;margin:0 0 4px}
+.note{color:#6d5a53;margin:0 0 18px;max-width:70ch}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.sw div{border:1px solid #e2d7cc;border-radius:8px;overflow:hidden}
+.sw i{display:block;height:84px}
+.sw p{margin:0;padding:10px 12px;font-size:14px;line-height:1.45}
+.sw b{display:block;font-size:15px}
+code{font:14px ui-monospace,Consolas,monospace;background:#f1ebe3;padding:1px 5px;border-radius:4px}
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.big{font:400 64px/1 "Pinyon Script",cursive;color:#7a0f22}
+.jost{font:500 40px/1.1 Jost,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#7a0f22;padding:22px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Jost,sans-serif;border:2px solid #d08a52;background:#d08a52;color:#2b1209}
+.btn.g{background:transparent;color:#fbeee4}
+.tag{width:150px;background:#f7efe6;padding:10px;border-radius:4px;box-shadow:0 12px 20px -10px rgba(0,0,0,.5);text-align:center;font:22px "Pinyon Script",cursive;color:#4a2a1c}
+.tag i{display:block;aspect-ratio:3/4;background:#d9cbbd;border-radius:2px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #e2d7cc;vertical-align:top}
+th{font-weight:600}
+@media(max-width:640px){.type,.two{grid-template-columns:minmax(0,1fr)}}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sparkles by Tamara</h1>
+  <p>Brand and website style guide. Use it to keep the website, cards, tags, flyers and social posts looking like one family.</p>
+</header>
+<main>
+
+<section>
+  <h2>The idea</h2>
+  <p class="note">The site is designed like your market booth: pieces clipped to a copper wire over red velvet. Deep velvet red, warm copper and soft linen carry through everything. Keep that feeling: warm, natural, handmade, a little elegant, never flashy.</p>
+</section>
+
+<section>
+  <h2>Colours</h2>
+  <p class="note">The hex codes work in Canva, Figma, Instagram tools and most printers' websites. Use velvet red as the main colour, copper for buttons and highlights, linen and white for calm backgrounds.</p>
+  <div class="sw">
+    <div><i style="background:#7a0f22"></i><p><b>Velvet red</b><code>#7A0F22</code><br>Main brand colour, big backgrounds</p></div>
+    <div><i style="background:#5c0a19"></i><p><b>Deep velvet</b><code>#5C0A19</code><br>Menu bar, footer, shadows</p></div>
+    <div><i style="background:#d08a52"></i><p><b>Copper</b><code>#D08A52</code><br>Buttons, the wire, highlights</p></div>
+    <div><i style="background:#b56a35"></i><p><b>Dark copper</b><code>#B56A35</code><br>Signature, copper text on light</p></div>
+    <div><i style="background:#f1ebe3"></i><p><b>Linen</b><code>#F1EBE3</code><br>Soft section backgrounds</p></div>
+    <div><i style="background:#f7efe6"></i><p><b>Card cream</b><code>#F7EFE6</code><br>Hang-tag cards</p></div>
+    <div><i style="background:#2b1a16"></i><p><b>Wood ink</b><code>#2B1A16</code><br>Main text on light backgrounds</p></div>
+    <div><i style="background:#6d5a53"></i><p><b>Soft brown</b><code>#6D5A53</code><br>Descriptions, small notes</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Fonts</h2>
+  <p class="note">Both are free from Google Fonts (fonts.google.com) and are built into Canva.</p>
+  <div class="type">
+    <div><div class="big">Sparkles by Tamara</div><h3>Pinyon Script</h3><p class="note">For the name, signatures and small flourishes only (like "One, Two, Three"). Never for long sentences.</p></div>
+    <div><div class="jost">The collection</div><h3>Jost</h3><p class="note">Everything else. Medium (500) for headings, Regular (400) for text, SemiBold (600) for buttons.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Buttons and details</h2>
+  <p class="note">Rounded "pill" buttons. Solid copper for the main action, copper outline for the second one. Photos sit on cream hang-tag cards with a copper clip.</p>
+  <div class="row">
+    <span class="btn">See the collection</span>
+    <span class="btn g">Request a custom piece</span>
+    <div class="tag"><i></i>Sparkles</div>
+  </div>
+</section>
+
+<section>
+  <h2>Photos</h2>
+  <div class="two">
+    <div>
+      <h3>What works best</h3>
+      <ul>
+        <li>Necklaces on the linen bust against red velvet: these match the site perfectly.</li>
+        <li>Earrings hanging from the wooden bar or on black velvet cards.</li>
+        <li>Soft daylight, near a window, no flash.</li>
+        <li>Tall (portrait) photos. The gallery crops to a 4:5 shape, so keep the piece in the middle with a little space around it.</li>
+        <li>One piece or pair per photo, filling most of the frame.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Avoid</h3>
+      <ul>
+        <li>Busy backgrounds, feet or furniture in the corners.</li>
+        <li>Very dark or yellow indoor light.</li>
+        <li>Huge files: about 1000 to 1600 pixels on the long side is plenty.</li>
+        <li>File names with spaces. Use <code>img_name.jpg</code>, all lowercase.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Writing voice</h2>
+  <div class="two">
+    <div>
+      <h3>Sounds like</h3>
+      <p class="note" style="margin:0">Warm, personal and calm. Talk about nature, feeling grounded, confidence and being "beautifully yourself." Name the real materials: stone, wood, copper, enamel, wire.</p>
+    </div>
+    <div>
+      <h3>Piece names</h3>
+      <p class="note" style="margin:0">Name, then what it's made of. Short and plain.<br>"Monstera leaf earrings" / "Carved wood with amber stones"</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Website at a glance</h2>
+  <table>
+    <tr><th>Section</th><th>What it does</th></tr>
+    <tr><td>Top (velvet red)</td><td>Name, tagline, pieces hanging on the copper wire</td></tr>
+    <tr><td>The collection</td><td>Every piece, with filters for earrings, necklaces, rings and cuffs. Click to see it large.</td></tr>
+    <tr><td>Our story</td><td>The About text with market booth photos</td></tr>
+    <tr><td>Materials</td><td>Stone, wood, copper and enamel, wire work</td></tr>
+    <tr><td>Custom pieces</td><td>How custom orders work, with the email button</td></tr>
+  </table>
+</section>
+
+</main>
+</body>
+</html>
