@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparkles by Tamara</title>
-<meta name="claude:search" content="A website for Sparkles by Tamara, a handmade jewelry brand. Visitors browse a filterable gallery of earrings, necklaces, rings and bracelets, open any piece larger, read the maker's story, and email her about a custom piece. Deep velvet red and copper, with pieces hanging from a copper wire like a market display.">
+<meta name="claude:search" content="A website for Sparkles by Tamara, a handmade jewelry brand. Visitors browse a filterable gallery of earrings, necklaces, rings and bracelets, open any piece larger, read the maker's story, and email her about a custom piece. Soft gold sparkles follow the cursor and burst on each tap. Deep velvet red and copper, with pieces hanging from a copper wire like a market display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -104,6 +104,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
 /* lightbox */
 .lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:#fff}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
 .lb::backdrop{background:rgba(26,6,10,.88)}
 .lb .in{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
 .lb img{max-height:78svh;width:auto;margin:0 auto;border-radius:6px}
@@ -312,6 +313,41 @@ let sx=0;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:
 lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("tamarastanco3@gmail.com");$("copied").textContent="Copied"}catch(e){$("copied").textContent="Select the address to copy it"}setTimeout(()=>{$("copied").textContent=""},2500)});
 drawChips();drawGrid();
+}
+</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/* Pixie-dust sparkles: a short twinkling trail behind the mouse, a small burst on click or tap.
+   Champagne, gold and copper four-point stars with a soft glow. Off for reduced-motion users. */
+{
+const fx=document.getElementById("fx"),lb=document.getElementById("lb");
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+if(fx&&fx.getContext){
+const c=fx.getContext("2d");
+const COLS=["#fff4d6","#f6d58e","#e9b96e","#d08a52","#ffffff"];
+let W=0,H=0,dpr=1,parts=[],run=false,lx=null,ly=null,lt=0;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*dpr;fx.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)};
+size();addEventListener("resize",size);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const add=(x,y,o)=>{if(parts.length>160)parts.shift();parts.push(Object.assign({x,y,vx:rnd(-.3,.3),vy:rnd(-.2,.5),r:rnd(2,4.5),life:0,max:rnd(500,900),rot:rnd(0,Math.PI),spin:rnd(-.004,.004),col:COLS[Math.random()*COLS.length|0],star:Math.random()<.55},o||{}));if(!run){run=true;requestAnimationFrame(tick)}};
+const star=(p,a)=>{const r=p.r*(1+.35*Math.sin(p.life/70));c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.globalAlpha=a;c.fillStyle=p.col;c.shadowColor=p.col;c.shadowBlur=8;c.beginPath();c.moveTo(0,-r*2.2);c.quadraticCurveTo(0,0,r*2.2,0);c.quadraticCurveTo(0,0,0,r*2.2);c.quadraticCurveTo(0,0,-r*2.2,0);c.quadraticCurveTo(0,0,0,-r*2.2);c.fill();c.restore()};
+const dot=(p,a)=>{c.globalAlpha=a;c.fillStyle=p.col;c.shadowColor=p.col;c.shadowBlur=6;c.beginPath();c.arc(p.x,p.y,p.r*.45,0,7);c.fill()};
+let prev=0;
+const tick=t=>{const dt=Math.min(40,t-(prev||t));prev=t;c.clearRect(0,0,W,H);
+ parts=parts.filter(p=>(p.life+=dt)<p.max);
+ for(const p of parts){p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;p.vy+=.004*dt;p.vx*=.985;p.rot+=p.spin*dt;
+  const k=p.life/p.max,a=k<.15?k/.15:1-((k-.15)/.85)**1.6;(p.star?star:dot)(p,Math.max(0,a))}
+ c.globalAlpha=1;c.shadowBlur=0;
+ if(parts.length)requestAnimationFrame(tick);else{run=false;prev=0}};
+const burst=(x,y)=>{const n=14;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd(-.2,.2),s=rnd(1.2,2.8);add(x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s-.6,r:rnd(2.2,4.2),max:rnd(650,1000),star:i%2===0})}add(x,y,{vx:0,vy:0,r:6,max:520,star:true,col:"#fff4d6",spin:.006})};
+addEventListener("pointermove",e=>{if(still.matches||e.pointerType!=="mouse"&&!e.buttons)return;
+ const now=performance.now(),d=lx==null?99:Math.hypot(e.clientX-lx,e.clientY-ly);
+ const gap=e.buttons?28:55;if(d<6||now-lt<gap)return;lx=e.clientX;ly=e.clientY;lt=now;
+ add(e.clientX+rnd(-4,4),e.clientY+rnd(-4,4));if(e.buttons||Math.random()<.35)add(e.clientX+rnd(-8,8),e.clientY+rnd(-8,8),{star:false})},{passive:true});
+addEventListener("pointerdown",e=>{if(!still.matches)burst(e.clientX,e.clientY)},{passive:true});
+/* the photo viewer sits above the page, so the sparkles move into it while it is open */
+if(lb)new MutationObserver(()=>{(lb.open?lb:document.body).appendChild(fx)}).observe(lb,{attributes:true,attributeFilter:["open"]});
+}
 }
 </script>
 </body>
