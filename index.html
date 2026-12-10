@@ -61,14 +61,15 @@ nav a.l:hover,nav a.l:focus-visible{border-color:var(--copper)}
 .btn:focus-visible,.chip:focus-visible,.tile:focus-visible,.lb button:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 .line{position:relative;margin-top:clamp(28px,4vw,48px);margin-inline:calc(-1 * max(5vw,16px));overflow-x:auto;scrollbar-width:none;padding-bottom:clamp(32px,4vw,56px)}
 .line::-webkit-scrollbar{display:none}
-/* clothesline: a sagging copper wire, wooden pins, cards hung by hand and moving in a light breeze */
+/* display line: a sagging copper wire with small copper photo clips, cards hung by hand and moving in a light breeze */
 .hang{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,2vw,26px);width:max-content;min-width:100%;padding:0 max(5vw,16px)}
 .wire{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tagcard{--tilt:0deg;--amp:1deg;--dur:5s;--delay:0s;--px:50%;flex:0 0 auto;width:clamp(150px,15vw,200px);background:#f7efe6;padding:10px 10px 12px;border-radius:3px;box-shadow:5px 16px 22px -10px rgba(0,0,0,.6),inset 0 1px 0 #fff;transform:rotate(var(--tilt));transform-origin:var(--px) -4px;animation:breeze var(--dur) ease-in-out var(--delay) infinite alternate;position:relative;z-index:1;color:#4a2a1c;text-decoration:none}
 .tagcard img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
 .tagcard span{display:block;font:400 clamp(19px,1.7vw,22px)/1.1 "Pinyon Script",cursive;text-align:center;margin-top:8px;white-space:nowrap}
-.peg{position:absolute;top:-22px;left:var(--px);width:13px;height:36px;margin-left:-6.5px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#8d5f35,#d8ab78 28%,#c29061 47%,#6f4826 50%,#c29061 53%,#dfb586 74%,#8d5f35);box-shadow:3px 5px 5px rgba(0,0,0,.35);z-index:2}
-.peg::after{content:"";position:absolute;left:-2px;right:-2px;top:14px;height:4px;border-radius:2px;background:linear-gradient(#e3e5e6,#80868b)}
+.peg{position:absolute;top:-14px;left:var(--px);width:18px;height:24px;margin-left:-9px;z-index:2;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.38))}
+.peg::before{content:"";position:absolute;left:4px;right:4px;top:0;height:11px;border:1.6px solid #d9a571;border-bottom:0;border-radius:7px 7px 0 0}
+.peg::after{content:"";position:absolute;left:0;right:0;top:9px;height:14px;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);background:linear-gradient(90deg,#7a421c,#c98a52 22%,#f3d3ab 42%,#e0a872 55%,#a8622f 78%,#6e3a17)}
 @keyframes breeze{from{transform:rotate(calc(var(--tilt) - var(--amp)))}to{transform:rotate(calc(var(--tilt) + var(--amp)))}}
 @media (prefers-reduced-motion:reduce){.tagcard{animation:none}html{scroll-behavior:auto}}
 /* gallery */
