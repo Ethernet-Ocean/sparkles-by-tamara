@@ -6,6 +6,7 @@
 <title>Sparkles by Tamara</title>
 <meta name="claude:search" content="A website for Sparkles by Tamara, a handmade jewelry brand. Visitors browse a filterable gallery of earrings, necklaces, rings, and cuffs, open any piece larger, read the maker's story, and email her about a custom piece. Soft gold sparkles follow the cursor and burst on each tap. Deep velvet red and copper, with pieces hanging from a copper wire like a market display.">
 <meta name="description" content="Sparkles by Tamara: handcrafted jewelry made with natural stone, wood, copper, enamel, and wire. Browse earrings, necklaces, rings, and cuffs, and request a custom piece.">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#5c0a19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sparkles by Tamara">
@@ -28,10 +29,10 @@
    COLOUR velvet red ground, linen and white panels, copper accent, deep wood ink
    TYPE Pinyon Script for the name (like her hang-tag logo) + Jost
    LAYOUT name and tagline across the top, wire of pieces full width beneath; phone: name, wire scrolls sideways */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --velvet:#7a0f22;--velvet2:#5c0a19;--copper:#d08a52;--copper2:#b56a35;
 --bg:light-dark(#ffffff,#170d10);--linen:light-dark(#f1ebe3,#22161a);--ink:light-dark(#2b1a16,#f3e9e2);--soft:light-dark(#6d5a53,#bfaea6);--line:light-dark(#e2d7cc,#3a2a2e);--card:light-dark(#fff,#20141a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* locked to the light look so every visitor sees the same colors */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -92,7 +93,6 @@ nav a.l:hover,nav a.l:focus-visible{border-color:var(--copper)}
 .pin img+img{margin-top:16px;aspect-ratio:16/10}
 .story p{max-width:64ch}
 .story p.first::first-letter{font:400 84px/.8 "Pinyon Script",cursive;float:left;margin:10px 10px 0 0;color:var(--velvet)}
-:root:not([data-theme=light]) .story p.first::first-letter{color:light-dark(var(--velvet),var(--copper))}
 .sig{font:400 44px/1 "Pinyon Script",cursive;color:var(--copper2);margin-top:8px}
 /* materials */
 .mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
